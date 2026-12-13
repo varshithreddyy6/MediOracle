@@ -72,15 +72,31 @@ class ShiftIn(BaseModel):
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     db.init_db()
-    # demo hospital (AVT) — recreated if the DB is fresh
-    if not db.query("SELECT id FROM users WHERE email = ?", ("anna@avthospitals.demo",)):
-        hid = db.execute("INSERT INTO hospitals (name) VALUES (?)", ("AVT Hospitals",))
-        salt = secrets.token_hex(16)
-        db.execute(
-            "INSERT INTO users (hospital_id,name,email,password_hash,salt,role) VALUES (?,?,?,?,?,?)",
-            (hid, "Anna Williams", "anna@avthospitals.demo",
-             hash_password("Demo@2026", salt), salt, "Facility Manager"))
-        seed_hospital(hid, "AVT Hospitals")
+
+    seed_demo = os.getenv(
+        "SEED_DEMO_DATA", "true"
+    ).lower() == "true"
+
+    if seed_demo:
+        if not db.query(
+            "SELECT id FROM users WHERE email = ?",
+            ("anna@avthospitals.demo",)
+        ):
+            hid = db.execute(
+                "INSERT INTO hospitals (name) VALUES (?)",
+                ("AVT Hospitals",)
+            )
+            salt = secrets.token_hex(16)
+
+            db.execute(
+                "INSERT INTO users (hospital_id,name,email,password_hash,salt,role) VALUES (?,?,?,?,?,?)",
+                (hid, "Anna Williams", "anna@avthospitals.demo",
+                 hash_password("Demo@2026", salt), salt,
+                 "Facility Manager")
+            )
+
+            seed_hospital(hid, "AVT Hospitals")
+
     yield
 
 app = FastAPI(title="MediOracle API", version="1.0.0", lifespan=lifespan)
