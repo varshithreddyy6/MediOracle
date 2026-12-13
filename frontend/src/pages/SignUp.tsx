@@ -15,7 +15,7 @@ export default function SignUp() {
     setBusy(true); setError('');
     const f = new FormData(e.currentTarget);
     try {
-      signUp({
+      await signUp({
         name: String(f.get('name') || ''),
         email: String(f.get('email') || ''),
         password: String(f.get('password') || ''),
