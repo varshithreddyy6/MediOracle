@@ -4,7 +4,7 @@ Auth: email/password (PBKDF2-SHA256) with server-side session tokens.
 Every data endpoint is scoped to the signed-in user's hospital, so
 multiple hospitals coexist with strict isolation.
 """
-import hashlib, hmac, secrets
+import hashlib, hmac, secrets, os
 from contextlib import asynccontextmanager
 from typing import Optional
 
@@ -84,8 +84,20 @@ async def lifespan(app: FastAPI):
     yield
 
 app = FastAPI(title="MediOracle API", version="1.0.0", lifespan=lifespan)
+allowed_origins = [
+    origin.strip()
+    for origin in os.getenv(
+        "CORS_ORIGINS",
+        "http://localhost:5173"
+    ).split(",")
+    if origin.strip()
+]
+
 app.add_middleware(
-    CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"],
+    CORSMiddleware,
+    allow_origins=allowed_origins,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 
