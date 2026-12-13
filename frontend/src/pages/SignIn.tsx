@@ -15,7 +15,7 @@ export default function SignIn() {
     setBusy(true); setError('');
     const f = new FormData(e.currentTarget);
     try {
-      signIn(String(f.get('email') || ''), String(f.get('password') || ''));
+      await signIn(String(f.get('email') || ''), String(f.get('password') || ''));
       nav('/dashboard', { replace: true });
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Unable to sign in.');
