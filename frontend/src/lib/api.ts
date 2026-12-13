@@ -2,6 +2,9 @@
 import { useEffect, useState } from 'react';
 
 const TOKEN_KEY = 'mo_token';
+const API_BASE_URL = (
+  import.meta.env.VITE_API_BASE_URL ?? ''
+).replace(/\/+$/, '');
 const mem = new Map<string, string>();
 
 export const tokenStore = {
@@ -18,7 +21,7 @@ export const tokenStore = {
 
 export async function api<T = any>(path: string, init: RequestInit = {}): Promise<T> {
   const token = tokenStore.get();
-  const res = await fetch('/api' + path, {
+  const res = await fetch(`${API_BASE_URL}/api${path}`, {
     ...init,
     headers: {
       'Content-Type': 'application/json',
