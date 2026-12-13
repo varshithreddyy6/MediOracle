@@ -2,7 +2,10 @@
 per-hospital operational data (shifts, candidates, billing...)."""
 import sqlite3, os, threading
 
-DB_PATH = os.path.join(os.path.dirname(__file__), "..", "medioracle.db")
+DB_PATH = os.getenv(
+    "MEDIORACLE_DB_PATH",
+    os.path.join(os.path.dirname(__file__), "..", "medioracle.db")
+)
 _local = threading.local()
 
 SCHEMA = """
