@@ -29,7 +29,7 @@ Healthcare facilities constantly juggle open shifts, agency costs, credential co
 
 | Layer | What it gives you |
 |---|---|
-| **Public landing site** (`/`) | A NEUCONOMI-styled marketing page that explains the product: hero, ecosystem diagram, who-we-are, solutions, numbers and footer. Sign-in / Get-started buttons lead into the app. |
+| **Public landing site** (`/`) | A Styled marketing page that explains the product: hero, ecosystem diagram, who-we-are, solutions, numbers and footer. Sign-in / Get-started buttons lead into the app. |
 | **Accounts for hospitals** (`/signup`, `/signin`) | New users register **with their hospital name first**, then their personal details. Every hospital gets its own sealed workspace — multiple hospitals coexist on the same deployment with strict data isolation. |
 | **Operations workspace** (`/dashboard`) | A hub with a hospital-branded top bar and **12 feature modules**: floor staffing, shifts, schedule, candidate matching, compliance, timesheets, billing, payments, integrations, professionals, analytics and support. |
 
