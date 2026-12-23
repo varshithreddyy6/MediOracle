@@ -40,7 +40,7 @@ const professionalsLinks = [
 
 const solutions = [
   { icon: BriefcaseMedical, name: 'Shifts Management', desc: 'Posting open shifts, filling critical gaps and tracking every role from open to paid.' },
-  { icon: Sparkles, name: 'AI Candidate Matching', desc: 'Deterministic matching that scores professionals on credentials, distance and reliability.' },
+  { icon: Sparkles, name: 'Candidate Matching', desc: 'Deterministic matching that scores professionals on credentials, distance and reliability.' },
   { icon: ShieldCheck, name: 'Compliance', desc: 'License and certificate tracking with expiry watch, before it becomes a risk.' },
   { icon: ClipboardCheck, name: 'Timesheets', desc: 'Digital approval of worked hours with a complete, auditable trail.' },
   { icon: CircleDollarSign, name: 'Billing & Payments', desc: 'Invoice facilities, pay professionals — one flow, zero spreadsheets.' },
@@ -344,7 +344,7 @@ export default function Landing() {
         </div>
         <div className="neoFootBase">
           <span>Copyright © 2026, MediOracle. All rights reserved.</span>
-          <span>All other logos are Trademarks or Registered Trademarks of their respective owners.</span>
+          <span><Link to="/privacy">Privacy Policy</Link> · <Link to="/terms">Terms of Service</Link></span>
           <span>Developed by Varshith Reddy</span>
         </div>
       </footer>

@@ -1,0 +1,55 @@
+# Render.com deployment for the MediOracle FastAPI backend.
+# Deploy:  render blueprint launch  (or "New → Blueprint" in the dashboard).
+# Then, in the Vercel frontend project, switch to deploy/vercel.json.proxy.example.json
+# (renamed frontend/vercel.json) with the service URL from here.
+services:
+  - type: web
+    name: medioracle-api
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    # $PORT is injected by Render; uvicorn binds to it. Render's LB OVERWRITES
+    # client-supplied X-Forwarded-For (audit N8) — verify at the boundary after
+    # first deploy: curl with a forged XFF and confirm the request log's `ip`
+    # field ignores it, before trusting the rate limiter.
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.13"
+      # Production should NOT seed demo accounts:
+      - key: SEED_DEMO_DATA
+        value: "false"
+      # Sessions expire after 7 days by default:
+      - key: SESSION_TTL_HOURS
+        value: "168"
+      # Lock CORS to your frontend origin (comma-separated):
+      - key: ALLOWED_ORIGINS
+        value: https://medioracle.vercel.app
+      - key: MEDIORACLE_DB
+        value: /var/data/medioracle.db
+      # Public URL used in verification/reset email links:
+      - key: PUBLIC_APP_URL
+        value: https://medioracle.vercel.app
+      # Email delivery for password reset / verification (audit N7):
+      # - SMTP_HOST SET      → real delivery; self-service reset/verify works.
+      # - SMTP_HOST UNSET    → default is SAFE: no links are sent OR logged;
+      #   /api/health reports email.mode="unconfigured" (deployment readiness
+      #   signal) and recovery is admin-only via scripts/admin_reset.py.
+      # - EMAIL_DEV_FALLBACK=true prints links to the log — LOCAL DEV ONLY.
+      #   Production self-service email requires a real provider here
+      #   (Resend, SendGrid, SES, Postmark…), tested in staging first:
+      # - key: SMTP_HOST
+      #   value: smtp.sendgrid.net
+      # - key: SMTP_PORT
+      #   value: "587"
+      # - key: SMTP_USER
+      #   value: apikey
+      # - key: SMTP_PASS
+      #   sync: false   # set a secret in the dashboard
+      # - key: SMTP_FROM
+      #   value: MediOracle <no-reply@medioracle.app>
+    disk:
+      name: medioracle-data
+      mountPath: /var/data
+      sizeGB: 1

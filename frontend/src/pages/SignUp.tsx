@@ -21,6 +21,8 @@ export default function SignUp() {
         password: String(f.get('password') || ''),
         hospitalName: String(f.get('hospital') || ''),
         role: String(f.get('role') || 'Facility Manager'),
+        currency: String(f.get('currency') || 'EUR'),
+        sampleData: f.get('sample') === 'on',
       });
       nav('/dashboard', { replace: true });
     } catch (err) {
@@ -68,9 +70,26 @@ export default function SignUp() {
             </div>
             <div className="field">
               <label htmlFor="password">Password</label>
-              <input id="password" name="password" type="password" placeholder="Min 6 characters" required minLength={6} autoComplete="new-password" />
+              <input id="password" name="password" type="password" placeholder="Min 8 characters, letters + digits" required minLength={8} autoComplete="new-password" />
             </div>
           </div>
+          <div className="field">
+            <label htmlFor="currency">Display currency</label>
+            <select id="currency" name="currency" defaultValue="INR">
+              <option value="INR">₹ INR — Indian Rupee</option>
+              <option value="EUR">€ EUR — Euro</option>
+              <option value="USD">$ USD — US Dollar</option>
+              <option value="GBP">£ GBP — British Pound</option>
+              <option value="AED">AED — UAE Dirham</option>
+              <option value="CAD">C$ CAD — Canadian Dollar</option>
+              <option value="AUD">A$ AUD — Australian Dollar</option>
+            </select>
+            <p className="hint">Shown on billing and payments. Values are displayed in this currency — no FX conversion is applied.</p>
+          </div>
+          <label className="checkRow" htmlFor="sample">
+            <input id="sample" name="sample" type="checkbox" />
+            <span>Start with sample data — a small <b>fictional</b> dataset (marked “Sample”) to explore the platform. Your workspace starts empty without it; you can load or clear sample data anytime.</span>
+          </label>
           <button className="btn btnPrimary full" disabled={busy}>
             {busy ? 'Creating workspace…' : 'Create workspace'} {!busy && <ArrowUpRight />}
           </button>
@@ -81,6 +100,7 @@ export default function SignUp() {
           <span>Your hospital name will appear in the top bar and on every page after signup.</span>
         </div>
         <p className="authSwap">Already have an account? <Link to="/signin">Sign in</Link></p>
+        <p className="legalFoot">By creating a workspace you agree to our <Link to="/terms">Terms</Link> and <Link to="/privacy">Privacy Policy</Link>.</p>
       </div>
     </main>
   );

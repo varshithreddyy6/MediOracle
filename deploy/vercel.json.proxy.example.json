@@ -1,0 +1,14 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "//": "PROXY TEMPLATE — use this INSTEAD of frontend/vercel.json when the FastAPI backend is deployed separately (e.g. Render/Fly/Railway). Copy to frontend/vercel.json and replace YOUR-BACKEND-HOST. /api/* is then proxied to the real API; everything else falls back to the SPA.",
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "https://YOUR-BACKEND-HOST/api/$1"
+    },
+    {
+      "source": "/((?!api/).*)",
+      "destination": "/index.html"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+MediOracle — quick start (zip contents: verified tree c4903cd + prebuilt frontend)
+
+RUN IT (one process serves app + API):
+  cd MEDIORACLE/backend
+  pip install -r requirements.txt
+  python3 -m uvicorn app.main:app --host 0.0.0.0 --port 8000
+  open http://localhost:8000
+
+DEMO LOGIN (auto-seeded on first run):
+  anna@avthospitals.demo / Demo@2026   (AVT Hospitals, EUR)
+  New signups start with an EMPTY workspace; "Start with sample data" is opt-in.
+
+NOTES
+- frontend/dist is PREBUILT from this exact tree — you can run immediately.
+  To rebuild it: cd frontend && npm ci && npm run build
+- The SQLite DB (backend/medioracle.db) is created and seeded automatically on first run.
+  Delete that file to reset. Set SEED_DEMO_DATA=false to skip demo accounts.
+- Run the tests:  cd MEDIORACLE && python3 -m pytest tests/ -v     (45 tests)
+  CSV check:      ./scripts/verify-csv.sh
+  Smoke test:     python3 scripts/smoke.py http://localhost:8000
+- Deployment (Render + Vercel proxy): see DEPLOYMENT-RUNBOOK.md in this zip
+  (v2: the full UI journey happens AFTER the Vercel proxy step — Render serves
+  only the backend; round-6 audit finding R1).
+- Provenance: all source files are exactly git tree c4903cd
+  (sha: aa6fa99a7c80db97325a92f8e81bf350e80ce9ca) — the tree independently
+  verified by the external audit (rounds 3-6). Zip-only additions:
+  frontend/dist (built from this tree), START-HERE.txt, DEPLOYMENT-RUNBOOK.md.

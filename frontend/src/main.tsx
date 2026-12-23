@@ -8,7 +8,7 @@
  *   /dashboard  → the hub: hospital name prominent, all features as tiles
  *   /feature    → pages have NO sidebar; switching modules = return to hub
  */
-import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate, useLocation, Link } from 'react-router-dom';
 import { createRoot } from 'react-dom/client';
 import type { ReactNode } from 'react';
 import { AuthProvider, useAuth } from './lib/auth';
@@ -17,6 +17,11 @@ import './styles.css';
 import Landing from './pages/Landing';
 import SignIn from './pages/SignIn';
 import SignUp from './pages/SignUp';
+import Privacy from './pages/Privacy';
+import Terms from './pages/Terms';
+import ForgotPassword from './pages/ForgotPassword';
+import ResetPassword from './pages/ResetPassword';
+import VerifyEmail from './pages/VerifyEmail';
 import Dashboard, { Topbar } from './pages/Dashboard';
 import { Shifts, FloorStaffing, Schedule, Candidates, Compliance, Professional } from './pages/features/clinical';
 import { Timesheets, Billing, Payments, Analytics } from './pages/features/finance';
@@ -52,6 +57,20 @@ function RootRoute() {
   return user ? <Navigate to="/dashboard" replace /> : <Landing />;
 }
 
+/** Unknown routes get an honest 404 (audit: silent redirect-to-home hides errors). */
+function NotFound() {
+  return (
+    <main style={{ minHeight: '100vh', display: 'grid', placeItems: 'center', background: 'var(--surface)' }}>
+      <div className="authCard" style={{ textAlign: 'center', maxWidth: 360 }}>
+        <span className="neoLogo"><span className="neoLogoOver">MEDI</span>ORACLE</span>
+        <h1 style={{ fontSize: 40, margin: '12px 0 4px' }}>404</h1>
+        <p className="authSub">That page doesn't exist. Check the address or head back.</p>
+        <Link to="/" className="btn btnPrimary" style={{ display: 'inline-flex', marginTop: 8 }}>Go to the homepage</Link>
+      </div>
+    </main>
+  );
+}
+
 export default function App() {
   return (
     <AuthProvider>
@@ -62,6 +81,13 @@ export default function App() {
           <Route path="/signup" element={<PublicOnly><SignUp /></PublicOnly>} />
 
           <Route path="/dashboard" element={<Guard><Dashboard /></Guard>} />
+
+          {/* legal + account-recovery pages (public, always reachable) */}
+          <Route path="/privacy" element={<Privacy />} />
+          <Route path="/terms" element={<Terms />} />
+          <Route path="/forgot" element={<ForgotPassword />} />
+          <Route path="/reset" element={<ResetPassword />} />
+          <Route path="/verify" element={<VerifyEmail />} />
 
           {/* feature modules — no sidebar anywhere; back-link returns to the hub */}
           <Route path="/floor-staffing" element={<Guard><FloorStaffing /></Guard>} />
@@ -77,7 +103,7 @@ export default function App() {
           <Route path="/integrations" element={<Guard><Integrations /></Guard>} />
           <Route path="/support" element={<Guard><Support /></Guard>} />
 
-          <Route path="*" element={<Navigate to="/" replace />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
     </AuthProvider>

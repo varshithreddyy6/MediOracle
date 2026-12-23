@@ -1,8 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "//": "SPA fallback for the app ONLY. /api/* intentionally has NO rewrite here: on a frontend-only deployment an API call returns a plain 404 (never the app shell as fake success). When your FastAPI backend is deployed, use deploy/vercel.json.proxy.example.json instead so /api/* is proxied to it.",
   "rewrites": [
     {
-      "source": "/(.*)",
+      "source": "/((?!api/).*)",
       "destination": "/index.html"
     }
   ]

@@ -13,3 +13,7 @@ backend/*.db
 # environment / OS
 .env
 .DS_Store
+.pytest_cache/
+*.tsbuildinfo
+
+frontend/.env.local

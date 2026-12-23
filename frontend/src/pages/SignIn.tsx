@@ -48,9 +48,15 @@ export default function SignIn() {
         </form>
 
         <p className="authSwap">
+          Forgot your password? <Link to="/forgot">Reset it</Link>
+        </p>
+        <p className="authSwap">
           New here? <Link to="/signup">Create your hospital workspace</Link>
         </p>
-        <p className="demoBox">Demo account · anna@avthospitals.demo / Demo@2026</p>
+        {import.meta.env.VITE_DEMO_HINTS !== '0' && (
+          <p className="demoBox">Demo account · anna@avthospitals.demo / Demo@2026</p>
+        )}
+        <p className="legalFoot">By continuing you agree to our <Link to="/terms">Terms</Link> and <Link to="/privacy">Privacy Policy</Link>.</p>
       </div>
     </main>
   );
